@@ -18,7 +18,12 @@ public class CertificateGenerator {
     // Если используешь кастомный шрифт — укажи путь здесь (иначе будет стандартный Arial)
     private static final String CUSTOM_FONT_PATH = "src/main/resources/fonts/RussoOne-Regular.ttf"; // Пример: "src/main/resources/RussoOne-Regular.ttf";
 
-    public static String generateBasicRu(String fullName) throws IOException {
+    public static String generateBasicRu(Person person) throws IOException {
+        String fullName = person.ru();
+        if (fullName == null || fullName.isBlank()) {
+            System.out.println("Cannot generate basic ru certificate for empty fullName");
+            return null;
+        }
         BufferedImage image = ImageIO.read(new File(TEMPLATE_BASIC_RU_PATH));
         Graphics2D g2d = image.createGraphics();
 
@@ -49,7 +54,12 @@ public class CertificateGenerator {
         return outputPath;
     }
 
-    public static String generateFullRu(String fullName) throws IOException {
+    public static String generateFullRu(Person person) throws IOException {
+        String fullName = person.ru();
+        if (fullName == null || fullName.isBlank()) {
+            System.out.println("Cannot generate full ru certificate for empty fullName");
+            return null;
+        }
         BufferedImage image = ImageIO.read(new File(TEMPLATE_FULL_RU_PATH));
         Graphics2D g2d = image.createGraphics();
 
@@ -80,7 +90,12 @@ public class CertificateGenerator {
         return outputPath;
     }
 
-    public static String generateBasicEn(String fullName) throws IOException {
+    public static String generateBasicEn(Person person) throws IOException {
+        String fullName = person.eng();
+        if (fullName == null || fullName.isBlank()) {
+            System.out.println("Cannot generate basic eng certificate for empty fullName");
+            return null;
+        }
         BufferedImage image = ImageIO.read(new File(TEMPLATE_BASIC_EN_PATH));
         Graphics2D g2d = image.createGraphics();
 
@@ -111,7 +126,12 @@ public class CertificateGenerator {
         return outputPath;
     }
 
-    public static String generateFullEn(String fullName) throws IOException {
+    public static String generateFullEn(Person person) throws IOException {
+        String fullName = person.ru();
+        if (fullName == null || fullName.isBlank()) {
+            System.out.println("Cannot generate full eng certificate for empty fullName");
+            return null;
+        }
         BufferedImage image = ImageIO.read(new File(TEMPLATE_FULL_EN_PATH));
         Graphics2D g2d = image.createGraphics();
 

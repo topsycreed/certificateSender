@@ -1,7 +1,6 @@
 package chursov;
 
 import javax.mail.Authenticator;
-import javax.mail.BodyPart;
 import javax.mail.Message;
 import javax.mail.Multipart;
 import javax.mail.PasswordAuthentication;
@@ -22,7 +21,16 @@ public class EmailService {
 
     private static final Properties CONFIG = Util.loadProperties("src/main/resources/config.properties");
 
-    public static void send(String to, String fullName, String certPathRu, String certPathEn) throws Exception {
+    public static void send(Person person, String certPathRu, String certPathEn) throws Exception {
+        String to = person.email();
+        String fullName;
+        if (person.ru() != null && !person.ru().isBlank()) {
+            fullName = person.ru();
+        } else if (person.eng() != null && !person.eng().isBlank()) {
+            fullName = person.eng();
+        } else {
+            throw new RuntimeException("No fullname found! Both eng and ru are empty or null!");
+        }
         String html = Util.prepareEmailBody("src/main/resources/email/email_template.md", fullName);
 
         Properties props = new Properties();
@@ -53,16 +61,20 @@ public class EmailService {
         multipart.addBodyPart(htmlPart);
 
         // Attachment: Russian certificate
-        MimeBodyPart ruAttachment = new MimeBodyPart();
-        ruAttachment.attachFile(new File(certPathRu));
-        ruAttachment.setFileName("Certificate_RU.png"); // читаемое имя
-        multipart.addBodyPart(ruAttachment);
+        if (certPathRu != null && !certPathRu.isBlank()) {
+            MimeBodyPart ruAttachment = new MimeBodyPart();
+            ruAttachment.attachFile(new File(certPathRu));
+            ruAttachment.setFileName("Certificate_RU.png"); // читаемое имя
+            multipart.addBodyPart(ruAttachment);
+        }
 
         // Attachment: English certificate
-        MimeBodyPart enAttachment = new MimeBodyPart();
-        enAttachment.attachFile(new File(certPathEn));
-        enAttachment.setFileName("Certificate_EN.png");
-        multipart.addBodyPart(enAttachment);
+        if (certPathEn != null && !certPathEn.isBlank()) {
+            MimeBodyPart enAttachment = new MimeBodyPart();
+            enAttachment.attachFile(new File(certPathEn));
+            enAttachment.setFileName("Certificate_EN.png");
+            multipart.addBodyPart(enAttachment);
+        }
 
         // Set content and send
         message.setContent(multipart);
