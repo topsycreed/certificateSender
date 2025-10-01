@@ -127,7 +127,7 @@ public class CertificateGenerator {
     }
 
     public static String generateFullEn(Person person) throws IOException {
-        String fullName = person.ru();
+        String fullName = person.eng();
         if (fullName == null || fullName.isBlank()) {
             System.out.println("Cannot generate full eng certificate for empty fullName");
             return null;
