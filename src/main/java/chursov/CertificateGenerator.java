@@ -11,6 +11,8 @@ public class CertificateGenerator {
     private static final String TEMPLATE_FULL_RU_PATH = "src/main/resources/templates/template_full_ru.png";
     private static final String TEMPLATE_BASIC_EN_PATH = "src/main/resources/templates/template_basic_en.png";
     private static final String TEMPLATE_FULL_EN_PATH = "src/main/resources/templates/template_full_en.png";
+    private static final String TEMPLATE_REST_EN_PATH = "src/main/resources/templates/certificate_rest_template.png";
+    private static final String TEMPLATE_MEETUP_PART_EN_PATH = "src/main/resources/templates/certificate_meetup_part_template.png";
     private static final String OUTPUT_DIR = "certificates";
     private static final int TEXT_Y_POSITION = 320;
     private static final int FONT_SIZE = 16;
@@ -157,6 +159,78 @@ public class CertificateGenerator {
         outputDir.mkdirs();
 
         String outputPath = String.format("%s/%s_full_en.png", OUTPUT_DIR, fullName);
+        ImageIO.write(image, "png", new File(outputPath));
+
+        return outputPath;
+    }
+
+    public static String generateRestWorkshopEn(Person person) throws IOException {
+        String fullName = person.eng();
+        if (fullName == null || fullName.isBlank()) {
+            System.out.println("Cannot generate full eng certificate for empty fullName");
+            return null;
+        }
+        BufferedImage image = ImageIO.read(new File(TEMPLATE_REST_EN_PATH));
+        Graphics2D g2d = image.createGraphics();
+
+        // Включаем сглаживание текста
+        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+
+        // Загружаем шрифт
+        Font font = getFont();
+        g2d.setFont(font);
+        g2d.setColor(FONT_COLOR);
+
+        // Текст и центрирование
+        FontMetrics fm = g2d.getFontMetrics();
+        int textWidth = fm.stringWidth(fullName);
+        int x = (image.getWidth() - textWidth) / 2;
+
+        // Отрисовка текста
+        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        g2d.dispose();
+
+        // Создание директории и сохранение файла
+        File outputDir = new File(OUTPUT_DIR);
+        outputDir.mkdirs();
+
+        String outputPath = String.format("%s/%s_rest_en.png", OUTPUT_DIR, fullName);
+        ImageIO.write(image, "png", new File(outputPath));
+
+        return outputPath;
+    }
+
+    public static String generateMeetupParticipantsEn(Person person) throws IOException {
+        String fullName = person.eng();
+        if (fullName == null || fullName.isBlank()) {
+            System.out.println("Cannot generate full eng certificate for empty fullName");
+            return null;
+        }
+        BufferedImage image = ImageIO.read(new File(TEMPLATE_MEETUP_PART_EN_PATH));
+        Graphics2D g2d = image.createGraphics();
+
+        // Включаем сглаживание текста
+        g2d.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+
+        // Загружаем шрифт
+        Font font = getFont();
+        g2d.setFont(font);
+        g2d.setColor(FONT_COLOR);
+
+        // Текст и центрирование
+        FontMetrics fm = g2d.getFontMetrics();
+        int textWidth = fm.stringWidth(fullName);
+        int x = (image.getWidth() - textWidth) / 2;
+
+        // Отрисовка текста
+        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        g2d.dispose();
+
+        // Создание директории и сохранение файла
+        File outputDir = new File(OUTPUT_DIR);
+        outputDir.mkdirs();
+
+        String outputPath = String.format("%s/%s_meetup_part_en.png", OUTPUT_DIR, fullName);
         ImageIO.write(image, "png", new File(outputPath));
 
         return outputPath;
