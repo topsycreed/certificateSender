@@ -19,7 +19,7 @@ public class EmailService {
     private static final String SMTP_PORT = "465";
     private static final String EMAIL_SUBJECT = "Сертификаты об окончании курса по автоматизации Java";
     private static final String EMAIL_SUBJECT_WORKSHOP = "Serbian QA Hub Certificate from Workshop From Postman to RestAssured using Java";
-    private static final String EMAIL_SUBJECT__MEETUP_PARTICIPANT = "Certificate of Appreciation Serbian QA Hub x Plata meetup #8";
+    private static final String EMAIL_SUBJECT__MEETUP_PARTICIPANT = "Certificate of Appreciation Serbian QA Hub x Exante meetup #9";
 
     private static final Properties CONFIG = Util.loadProperties("src/main/resources/config.properties");
 
@@ -145,7 +145,7 @@ public class EmailService {
         } else {
             throw new RuntimeException("No fullname found! Eng are empty or null!");
         }
-        String html = Util.prepareEmailBody("src/main/resources/email/email_template_meetup_part.md", fullName);
+        String html = Util.prepareEmailBody("src/main/resources/email/email_template_meetup_exante.html", fullName);
 
         Properties props = new Properties();
         props.put("mail.smtp.host", SMTP_HOST);
@@ -178,7 +178,7 @@ public class EmailService {
         if (certPathEn != null && !certPathEn.isBlank()) {
             MimeBodyPart enAttachment = new MimeBodyPart();
             enAttachment.attachFile(new File(certPathEn));
-            enAttachment.setFileName("Certificate Workshop From Postman to RestAssured using Java.png");
+            enAttachment.setFileName(EMAIL_SUBJECT__MEETUP_PARTICIPANT + ".png");
             multipart.addBodyPart(enAttachment);
         }
 

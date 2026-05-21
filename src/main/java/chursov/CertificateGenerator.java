@@ -12,11 +12,13 @@ public class CertificateGenerator {
     private static final String TEMPLATE_BASIC_EN_PATH = "src/main/resources/templates/template_basic_en.png";
     private static final String TEMPLATE_FULL_EN_PATH = "src/main/resources/templates/template_full_en.png";
     private static final String TEMPLATE_REST_EN_PATH = "src/main/resources/templates/certificate_rest_template.png";
-    private static final String TEMPLATE_MEETUP_PART_EN_PATH = "src/main/resources/templates/certificate_meetup_part_template.png";
+    private static final String TEMPLATE_MEETUP_PART_EN_PATH = "src/main/resources/templates/Certificate exante template.png";
     private static final String OUTPUT_DIR = "certificates";
-    private static final int TEXT_Y_POSITION = 320;
-    private static final int FONT_SIZE = 16;
-    private static final Color FONT_COLOR = Color.BLACK;
+    private static final int TEXT_X_OFFSET = 0;
+    private static final int TEXT_X_POSITION = 50;
+    private static final int TEXT_Y_POSITION = 425;
+    private static final int FONT_SIZE = 36;
+    private static final Color FONT_COLOR = Color.WHITE;
     // Если используешь кастомный шрифт — укажи путь здесь (иначе будет стандартный Arial)
     private static final String CUSTOM_FONT_PATH = "src/main/resources/fonts/RussoOne-Regular.ttf"; // Пример: "src/main/resources/RussoOne-Regular.ttf";
 
@@ -40,10 +42,14 @@ public class CertificateGenerator {
         // Текст и центрирование
         FontMetrics fm = g2d.getFontMetrics();
         int textWidth = fm.stringWidth(fullName);
-        int x = (image.getWidth() - textWidth) / 2;
+        int x = ((image.getWidth() - textWidth) / 2) + TEXT_X_OFFSET;
 
         // Отрисовка текста
-        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        if (TEXT_X_POSITION != 0) {
+            g2d.drawString(fullName, TEXT_X_POSITION, TEXT_Y_POSITION);
+        } else {
+            g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        }
         g2d.dispose();
 
         // Создание директории и сохранение файла
@@ -76,10 +82,14 @@ public class CertificateGenerator {
         // Текст и центрирование
         FontMetrics fm = g2d.getFontMetrics();
         int textWidth = fm.stringWidth(fullName);
-        int x = (image.getWidth() - textWidth) / 2;
+        int x = ((image.getWidth() - textWidth) / 2) + TEXT_X_OFFSET;
 
         // Отрисовка текста
-        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        if (TEXT_X_POSITION != 0) {
+            g2d.drawString(fullName, TEXT_X_POSITION, TEXT_Y_POSITION);
+        } else {
+            g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        }
         g2d.dispose();
 
         // Создание директории и сохранение файла
@@ -112,10 +122,14 @@ public class CertificateGenerator {
         // Текст и центрирование
         FontMetrics fm = g2d.getFontMetrics();
         int textWidth = fm.stringWidth(fullName);
-        int x = (image.getWidth() - textWidth) / 2;
+        int x = ((image.getWidth() - textWidth) / 2) + TEXT_X_OFFSET;
 
         // Отрисовка текста
-        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        if (TEXT_X_POSITION != 0) {
+            g2d.drawString(fullName, TEXT_X_POSITION, TEXT_Y_POSITION);
+        } else {
+            g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        }
         g2d.dispose();
 
         // Создание директории и сохранение файла
@@ -148,10 +162,14 @@ public class CertificateGenerator {
         // Текст и центрирование
         FontMetrics fm = g2d.getFontMetrics();
         int textWidth = fm.stringWidth(fullName);
-        int x = (image.getWidth() - textWidth) / 2;
+        int x = ((image.getWidth() - textWidth) / 2) + TEXT_X_OFFSET;
 
         // Отрисовка текста
-        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        if (TEXT_X_POSITION != 0) {
+            g2d.drawString(fullName, TEXT_X_POSITION, TEXT_Y_POSITION);
+        } else {
+            g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        }
         g2d.dispose();
 
         // Создание директории и сохранение файла
@@ -184,10 +202,14 @@ public class CertificateGenerator {
         // Текст и центрирование
         FontMetrics fm = g2d.getFontMetrics();
         int textWidth = fm.stringWidth(fullName);
-        int x = (image.getWidth() - textWidth) / 2;
+        int x = ((image.getWidth() - textWidth) / 2) + TEXT_X_OFFSET;
 
         // Отрисовка текста
-        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        if (TEXT_X_POSITION != 0) {
+            g2d.drawString(fullName, TEXT_X_POSITION, TEXT_Y_POSITION);
+        } else {
+            g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        }
         g2d.dispose();
 
         // Создание директории и сохранение файла
@@ -220,10 +242,14 @@ public class CertificateGenerator {
         // Текст и центрирование
         FontMetrics fm = g2d.getFontMetrics();
         int textWidth = fm.stringWidth(fullName);
-        int x = (image.getWidth() - textWidth) / 2;
+        int x = ((image.getWidth() - textWidth) / 2) + TEXT_X_OFFSET;
 
         // Отрисовка текста
-        g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        if (TEXT_X_POSITION != 0) {
+            g2d.drawString(fullName, TEXT_X_POSITION, TEXT_Y_POSITION);
+        } else {
+            g2d.drawString(fullName, x, TEXT_Y_POSITION);
+        }
         g2d.dispose();
 
         // Создание директории и сохранение файла

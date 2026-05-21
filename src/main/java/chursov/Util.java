@@ -3,6 +3,7 @@ package chursov;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
@@ -18,9 +19,8 @@ public class Util {
         }
     }
 
-    public static String prepareEmailBody(String mdPath, String fullName) throws IOException {
-        String content = Files.readString(Path.of(mdPath));
-        return content.replace("{fullName}", fullName)
-                .replace("\n", "<br>");
+    public static String prepareEmailBody(String htmlPath, String fullName) throws IOException {
+        String content = Files.readString(Path.of(htmlPath), StandardCharsets.UTF_8);
+        return content.replace("{fullName}", fullName);
     }
 }
